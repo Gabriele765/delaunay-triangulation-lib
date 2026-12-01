@@ -41,3 +41,10 @@ cocircular sets are triangulated without spurious triangles.
 counter-clockwise.
 - `triangulate` throws a `TypeError` if `points` is not an array, if a point is
 missing numeric `x` or `y`, or if a point's `id` is not an integer.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
